@@ -62,6 +62,21 @@ fn main() {
     while_loop();
     loop_loop();
     match_function();
+
+    ownership1();
+}
+
+fn ownership1() {
+    let x: String = String::from("Hello");
+    let y: &str = "Hello";
+    dummy(y.to_string());
+
+    println!("{}", x);
+    println!("{}", y);
+}
+
+fn dummy(x: String) {
+    println!("{}", x);
 }
 
 fn is_big(n: i32) -> bool {
